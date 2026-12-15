@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-android</TargetFramework>
-    <SupportedOSPlatformVersion>21</SupportedOSPlatformVersion>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <ApplicationId>com.xershade.reoria.client.android</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
@@ -15,23 +15,7 @@
   <Import Project="../../Build/LiteNetLib.props" />
 
   <ItemGroup>
-    <PackageReference Include="Gum.MonoGame" Version="2026.6.20.1" />
-    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.*" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Remove="**\testhost.exe" />
-    <None Remove="**\testhost.dll" />
-    <None Remove="**\appsettings.json" />
-    <None Remove="**\libCoverageInstrumentationMethod.so" />
-    <None Remove="**\libInstrumentationEngine.so" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <AndroidAsset Include="$(SolutionDir)\**\appsettings*.json" Exclude="$(SolutionDir)\**\Bin\**;$(SolutionDir)\**\obj\**;$(SolutionDir)\**\.git\**">
-        <Link>Assets\%(Filename)%(Extension)</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </AndroidAsset>
+    <PackageReference Include="MonoGame.Framework.Android" Version="3.8.6.1" />
   </ItemGroup>
 
   <Import Project="..\..\Source\Reoria.Client.Core\Reoria.Client.Core.projitems" Label="Shared" />
